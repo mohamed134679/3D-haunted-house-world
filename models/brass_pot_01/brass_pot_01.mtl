@@ -1,0 +1,15 @@
+# File produced by Open Asset Import Library (https://www.assimp.org)
+# (assimp v6.0.0)
+
+newmtl brass_pot_01
+Kd 0.800000012 0.800000012 0.800000012
+Ka 0 0 0
+Ks 0.800000012 0.800000012 0.800000012
+Ke 0 0 0
+Tf 0 0 0
+d 1
+Ns 25
+illum 2
+map_Kd textures/brass_pot_01_diff_1k.jpg
+bump textures/brass_pot_01_nor_gl_1k.exr
+

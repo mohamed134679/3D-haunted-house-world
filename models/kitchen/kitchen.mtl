@@ -1,0 +1,92 @@
+# File produced by Open Asset Import Library (https://www.assimp.org)
+# (assimp v6.0.0)
+
+newmtl Ceiling
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+map_Kd kitchen_img0.jpg
+bump kitchen_img2.jpg
+
+newmtl Light
+Kd 0.800000012 1 1
+Ke 0.64950633 0.684859633 0.726207554
+d 1
+Ns 159.999985
+illum 2
+
+newmtl material
+Kd 0.643136978 0.698038995 0.733332992
+Ke 0 0 0
+d 1
+Ns 159.999985
+illum 2
+
+newmtl Brick
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+map_Kd kitchen_img3.jpg
+bump kitchen_img5.png
+
+newmtl Fixture
+Kd 0.776471019 0.776471019 0.776471019
+Ke 0 0 0
+d 1
+Ns 878.884155
+illum 2
+
+newmtl Wall01_basecolor
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+map_Kd kitchen_img6.jpg
+bump kitchen_img8.png
+
+newmtl Wall03_basecolor
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+map_Kd kitchen_img9.jpg
+bump kitchen_img11.png
+
+newmtl PlasterEdges
+Kd 0.68317163 0.68317163 0.68317163
+Ke 0 0 0
+d 1
+illum 1
+
+newmtl Wall04_basecolor
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+map_Kd kitchen_img12.jpg
+bump kitchen_img11.png
+
+newmtl Wall02_basecolor
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+map_Kd kitchen_img13.jpg
+bump kitchen_img11.png
+
+newmtl Tile01
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+map_Kd kitchen_img14.jpg
+bump kitchen_img16.png
+
+newmtl DefaultMaterial
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+

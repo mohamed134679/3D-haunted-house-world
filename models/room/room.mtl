@@ -1,0 +1,70 @@
+# File produced by Open Asset Import Library (https://www.assimp.org)
+# (assimp v6.0.0)
+
+newmtl Ceiling
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+map_Kd room_img0.jpg
+
+newmtl WallPaint01
+Kd 1 1 1
+Ke 0 0 0
+d 1
+Ns 90.3419037
+illum 2
+map_Kd room_img3.jpg
+
+newmtl Clear
+Kd 0.501960993 0.501960993 0.501960993
+Ke 0 0 0
+d 0
+Ns 159.999985
+illum 2
+
+newmtl Trim
+Kd 1 1 1
+Ke 0 0 0
+d 1
+Ns 148.921036
+illum 2
+map_Kd room_img6.jpg
+
+newmtl WallPaint02
+Kd 1 1 1
+Ke 0 0 0
+d 1
+Ns 79.6839981
+illum 2
+map_Kd room_img9.jpg
+
+newmtl Floor
+Kd 1 1 1
+Ke 0 0 0
+d 1
+Ns 130.698044
+illum 2
+map_Kd room_img10.jpg
+
+newmtl Black
+Kd 0 0 0
+Ke 0 0 0
+d 1
+Ns 159.999985
+illum 2
+
+newmtl Glass
+Kd 1 1 1
+Ke 0 0 0
+d 0.224000677
+Ns 555.804565
+illum 2
+map_Kd room_img13.jpg
+
+newmtl DefaultMaterial
+Kd 1 1 1
+Ke 0 0 0
+d 1
+illum 1
+
