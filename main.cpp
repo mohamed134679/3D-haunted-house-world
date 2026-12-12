@@ -39,6 +39,7 @@ std::vector<int> btn_on;
 ma_engine engine;
 ma_sound music;
 bool sound_ok = false;
+float walking_time = 0;
 
 
 void playsfx(const char* file){
@@ -245,7 +246,7 @@ int main() {
     Model gothic_table("models/gothic_coffe_table/gothic_coffee_table_1k.fbx");
     Model wooden_shelf("models/wooden_shelf/wooden_bookshelf_worn_1k.fbx");
     Model mirror("models/mirror/ornate_mirror_01_1k.fbx");
-    Model detective("models/detective/detective.obj");
+    Model detective("models/detective/detective_walk.obj");
     Model electric_stove("models/electric_stove/electric_stove.obj");
     Model wooden_cabinet("models/painted_wooden_cabinet/painted_wooden_cabinet.obj");
     Model brass_pot("models/brass_pot_01/brass_pot_01.obj");
@@ -395,7 +396,7 @@ int main() {
                 camera.Position = old_pos;
             }
             if(view_mode == 1){
-                eye = camera.Position - 2.0f * camera.Front + glm::vec3(0.0f, 0.3f, 0.0f);
+                eye = camera.Position - 2.5f * camera.Front + glm::vec3(0.0f, 0.5f, 0.0f);
 
                 if(eye.x <= -6.2)
                     eye.x = -6.2;
@@ -411,7 +412,7 @@ int main() {
                     eye.y = 2.4;
                 
                 up = glm::vec3(0.0f, 1.0f, 0.0f);
-                target = camera.Position + camera.Front;
+                target = camera.Position + camera.Front - glm::vec3(0,0.8,0);
                 projection = glm::perspective(glm::radians(camera.Zoom), aspect, 0.1f, 100.0f);
             }else if(view_mode == 0){
                 eye = camera.Position;
@@ -585,7 +586,7 @@ int main() {
             camera.Position = old_pos;
         }
         if(view_mode == 1){
-            eye = camera.Position - 2.0f * camera.Front + glm::vec3(0.0f, 0.3f, 0.0f);
+            eye = camera.Position - 2.5f * camera.Front + glm::vec3(0.0f, 0.5f, 0.0f);
 
             if(eye.x <= -2.53)
                 eye.x = -2.53;
@@ -601,7 +602,8 @@ int main() {
                 eye.y = 2.34;
                 
             up = glm::vec3(0.0f, 1.0f, 0.0f);
-            target = camera.Position + camera.Front;
+            target = camera.Position + camera.Front - glm::vec3(0,0.8,0);
+
             projection = glm::perspective(glm::radians(camera.Zoom), aspect, 0.1f, 100.0f);
         }else if(view_mode == 0){
             eye = camera.Position;
@@ -748,11 +750,34 @@ int main() {
 
     }
     if(view_mode != 0 && object_active==-1){
+        bool walking = camera.Position != old_pos;
+        float angle = 0.0f;
+        if(walking){
+            walking_time+=deltaTime;
+            angle = 20 * sin(8 * walking_time);
+        }else{
+            angle = 0;
+        }
+        
         model = glm::mat4(1.0f);
         model = glm::translate(model,glm::vec3(camera.Position.x,0,camera.Position.z));
         model = glm::rotate(model,glm::radians(90-camera.Yaw),glm::vec3(0.0f,1.0f,0.0f));
         ourShader.setMat4("model",model);
-        detective.Draw(ourShader);
+        detective.meshes[0].Draw(ourShader);
+        glm::mat4 leg = glm::mat4(1.0f);
+        leg = glm::translate(leg , glm::vec3(0, 0.9, 0.05));
+        leg = glm::rotate(leg,glm::radians(angle),glm::vec3(1,0,0));
+        leg = glm::translate(leg , glm::vec3(0, -0.9, -0.05));
+        leg = model * leg;
+        ourShader.setMat4("model",leg);
+        detective.meshes[1].Draw(ourShader);
+        leg = glm::mat4(1.0f);
+        leg = glm::translate(leg , glm::vec3(0, 0.9, 0.05));
+        leg = glm::rotate(leg,glm::radians(-angle),glm::vec3(1,0,0));
+        leg = glm::translate(leg , glm::vec3(0, -0.9, -0.05));
+        leg = model * leg;
+        ourShader.setMat4("model",leg);
+        detective.meshes[2].Draw(ourShader);
         //drawing the detective
     }
         glDisable(GL_DEPTH_TEST);
